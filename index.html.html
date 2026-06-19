@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal da Rede — Plano Pet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg:          #09090A;
+      --surface:     #111113;
+      --surface-2:   #18181B;
+      --border:      #232326;
+      --text:        #E2DFD9;
+      --text-2:      #9898A1;
+      --rose:        #BC4F6F;
+      --rose-dim:    #270F1B;
+      --green:       #2C7D55;
+      --green-dim:   #0C2018;
+      --orange:      #C05A28;
+      --orange-dim:  #261205;
+      --teal:        #2A7A8C;
+      --teal-dim:    #071519;
+      --purple:      #7850A8;
+      --purple-dim:  #160E20;
+      --nav-h:       62px;
+      --radius:      10px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ─── LOGIN ──────────────────────────────────────── */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .login-wrap { width: 100%; max-width: 388px; padding: 0 20px; }
+    .login-mark { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); margin-bottom: 6px; }
+    .login-mark em { font-style: normal; color: var(--rose); }
+    .login-desc { font-size: 13px; color: var(--text-2); margin-bottom: 36px; line-height: 1.55; }
+    .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); margin-bottom: 8px; }
+    .field input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 11px 13px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.15s; }
+    .field input:focus { border-color: var(--rose); }
+    .btn-primary { width: 100%; background: var(--rose); color: #fff; border: none; border-radius: 7px; padding: 12px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; letter-spacing: 0.02em; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.86; }
+    #login-err { font-size: 12px; color: var(--orange); margin-top: 12px; display: none; }
+
+    /* ─── DASHBOARD ──────────────────────────────────── */
+    #dashboard { display: none; }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(9,9,10,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 40px; gap: 0; z-index: 100;
+    }
+    .nav-brand { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); flex-shrink: 0; margin-right: 48px; }
+    .nav-brand em { font-style: normal; color: var(--rose); }
+    .nav-links { display: flex; list-style: none; gap: 28px; flex: 1; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-end { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .nav-who { font-size: 12px; color: var(--text-2); }
+    .btn-exit { font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-2); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 13px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .btn-exit:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+    section { padding: 90px 0; }
+    .divider { height: 1px; background: var(--border); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #inicio { padding-top: calc(var(--nav-h) + 80px); padding-bottom: 90px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rose); background: var(--rose-dim); border: 1px solid rgba(188,79,111,0.2); padding: 4px 12px; border-radius: 4px; margin-bottom: 28px; }
+    .eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .hero-h { font-family: 'DM Serif Display', serif; font-size: clamp(34px, 4.5vw, 52px); font-weight: 400; color: var(--text); line-height: 1.14; max-width: 580px; margin-bottom: 18px; }
+    .hero-sub { font-size: 15px; color: var(--text-2); max-width: 500px; line-height: 1.72; margin-bottom: 52px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; }
+    .stat-box-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; color: var(--text-2); margin-bottom: 14px; }
+    .stat-box-num { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 600; line-height: 1; margin-bottom: 8px; }
+    .stat-box-num.c-rose   { color: var(--rose);   }
+    .stat-box-num.c-green  { color: var(--green);  }
+    .stat-box-num.c-orange { color: var(--orange); }
+    .stat-box-note { font-size: 12px; color: var(--text-2); }
+    .upd-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; margin-bottom: 44px; }
+    .upd-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+    /* ─── SECTION HEADER ─────────────────────────────── */
+    .sec-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-2); margin-bottom: 10px; }
+    .sec-h { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 3vw, 36px); font-weight: 400; color: var(--text); line-height: 1.2; margin-bottom: 12px; }
+    .sec-desc { font-size: 14px; color: var(--text-2); line-height: 1.72; max-width: 520px; }
+
+    /* ─── REDE — VISÃO GERAL POR TIPO ────────────────── */
+    .rede-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      margin-top: 44px;
+      align-items: start;
+    }
+    .rede-total-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rede-total-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); }
+    .rede-total-num { font-family: 'JetBrains Mono', monospace; font-size: 64px; font-weight: 600; line-height: 1; color: var(--rose); }
+    .rede-total-sub { font-size: 12px; color: var(--text-2); margin-top: 4px; }
+
+    .rede-bars-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+    .rede-bars-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 28px; }
+    .tipo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .tipo-row:last-child { margin-bottom: 0; }
+    .tipo-label { font-size: 12px; color: var(--text-2); width: 112px; flex-shrink: 0; }
+    .tipo-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .tipo-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .tipo-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); width: 52px; text-align: right; flex-shrink: 0; }
+    .tipo-pct { font-size: 11px; color: var(--text-2); width: 38px; text-align: right; flex-shrink: 0; }
+
+    /* ─── INDICADORES ────────────────────────────────── */
+    .indic-layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 44px; }
+    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 28px; }
+    .chart-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .chart-sub   { font-size: 11px; color: var(--text-2); margin-bottom: 28px; }
+    .chart-area { position: relative; height: 170px; display: flex; align-items: flex-end; gap: 10px; }
+    .chart-gridlines { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .gridline { width: 100%; height: 1px; background: var(--border); }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; position: relative; }
+    .bars-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; gap: 3px; }
+    .bar { flex: 1; border-radius: 3px 3px 0 0; min-height: 3px; position: relative; }
+    .bar.b-cred  { background: var(--green);  }
+    .bar.b-descr { background: var(--orange); }
+    .bar:hover::after { content: attr(data-val); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; z-index: 10; }
+    .bar-mon { font-size: 10px; color: var(--text-2); font-family: 'JetBrains Mono', monospace; padding-top: 7px; }
+    .chart-legend { display: flex; gap: 18px; margin-top: 18px; }
+    .leg-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); }
+    .leg-sq { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .m-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; flex: 1; }
+    .m-box-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); margin-bottom: 14px; }
+    .m-box-num { font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+    .m-box-num.c-green  { color: var(--green);  }
+    .m-box-num.c-orange { color: var(--orange); }
+    .m-box-note { font-size: 11px; color: var(--text-2); }
+
+    /* ─── EQUIPE ─────────────────────────────────────── */
+    .equipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 44px;
+    }
+    .membro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .membro-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .membro-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .membro-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .membro-role { font-size: 10px; color: var(--text-2); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .membro-kpis { display: flex; gap: 8px; margin-bottom: 16px; }
+    .kpi-block { flex: 1; background: var(--surface-2); border-radius: 7px; padding: 10px 10px 8px; }
+    .kpi-block-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); margin-bottom: 5px; }
+    .kpi-block-val { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1; }
+
+    .membro-counts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .cnt-box { background: var(--surface-2); border-radius: 7px; padding: 10px 8px 8px; text-align: center; }
+    .cnt-box-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); margin-bottom: 6px; line-height: 1.2; }
+    .cnt-box-val { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; line-height: 1; }
+    .cnt-box-val.c-green  { color: var(--green);  }
+    .cnt-box-val.c-orange { color: var(--orange); }
+    .cnt-box-val.c-text   { color: var(--text);   }
+
+    /* ─── CREDENCIAMENTO ─────────────────────────────── */
+    .cred-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
+    .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; }
+    .cred-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 20px; }
+    .icon-rose   { background: var(--rose-dim);   }
+    .icon-green  { background: var(--green-dim);  }
+    .icon-orange { background: var(--orange-dim); }
+    .cred-title  { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .cred-text   { font-size: 13px; color: var(--text-2); line-height: 1.68; }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer { border-top: 1px solid var(--border); padding: 36px 0; }
+    .ft-inner { display: flex; align-items: center; justify-content: space-between; }
+    .ft-brand { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--text-2); }
+    .ft-brand em { font-style: normal; color: var(--rose); }
+    .ft-note { font-size: 11px; color: var(--text-2); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 960px) {
+      .rede-layout   { grid-template-columns: 1fr; }
+      .indic-layout  { grid-template-columns: 1fr; }
+      .stats-row     { grid-template-columns: 1fr 1fr; }
+      .cred-cards    { grid-template-columns: 1fr 1fr; }
+      .nav-links     { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap    { padding: 0 20px; }
+      .nav     { padding: 0 20px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .cred-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ LOGIN ══════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-mark">Portal<em>.</em>Rede</div>
+    <p class="login-desc">Acesso restrito a colaboradores do plano.<br>Insira as suas credenciais para continuar.</p>
+    <div class="login-card">
+      <div class="field">
+        <label>Usuário</label>
+        <input type="text" id="inp-user" placeholder="seu.usuario" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-primary" id="btn-login">Entrar no Portal</button>
+      <div id="login-err">Usuário ou senha incorretos. Verifique e tente novamente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ DASHBOARD ══════════════════════════════════ -->
+<div id="dashboard">
+
+  <nav class="nav">
+    <div class="nav-brand">Portal<em>.</em>Rede</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#rede">Rede Credenciada</a></li>
+      <li><a href="#indicadores">Indicadores</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+
+    </ul>
+    <div class="nav-end">
+      <span class="nav-who" id="nav-who"></span>
+      <button class="btn-exit" id="btn-exit">Sair</button>
+    </div>
+  </nav>
+
+  <!-- ── INÍCIO ───────────────────────────────────── -->
+  <section id="inicio">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Portal interno — Gestão da rede
+      </div>
+      <h1 class="hero-h">Rede Credenciada</h1>
+      <p class="hero-sub">Acompanhe o volume de prestadores ativos, os movimentos do mês e o desempenho individual da equipe. A base é importada diariamente para refletir o estado real da rede.</p>
+      <div class="upd-badge">
+        <div class="upd-dot"></div>
+        <span id="upd-label">Carregando dados…</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-box-label">Prestadores ativos</div>
+          <div class="stat-box-num c-rose" id="st-total">—</div>
+          <div class="stat-box-note">Total na rede credenciada</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Credenciamentos no mês</div>
+          <div class="stat-box-num c-green" id="st-cred">—</div>
+          <div class="stat-box-note" id="st-mes-note">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Descredenciamentos no mês</div>
+          <div class="stat-box-num c-orange" id="st-descred">—</div>
+          <div class="stat-box-note">Saídas registradas no período</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── REDE CREDENCIADA ──────────────────────────── -->
+  <section id="rede">
+    <div class="wrap">
+      <div class="sec-tag">Rede credenciada</div>
+      <h2 class="sec-h">Composição da rede por tipo</h2>
+      <p class="sec-desc">Distribuição dos mais de 4 mil prestadores credenciados entre hospitais, clínicas, laboratórios, consultórios e profissionais volantes.</p>
+      <div class="rede-layout">
+        <div class="rede-total-card">
+          <div class="rede-total-label">Total credenciado</div>
+          <div class="rede-total-num" id="rede-total-num">—</div>
+          <div class="rede-total-sub" id="rede-total-sub">prestadores com contrato ativo</div>
+        </div>
+        <div class="rede-bars-card">
+          <div class="rede-bars-title">Prestadores por tipo de atendimento</div>
+          <div id="tipo-bars"><!-- injetado por JS --></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── INDICADORES ───────────────────────────────── -->
+  <section id="indicadores">
+    <div class="wrap">
+      <div class="sec-tag">Indicadores do período</div>
+      <h2 class="sec-h">Movimentos da rede</h2>
+      <p class="sec-desc">Volume de credenciamentos e descredenciamentos mês a mês. Os totais são recalculados a cada importação de base.</p>
+      <div class="indic-layout">
+        <div class="chart-card">
+          <div class="chart-title">Credenciamentos × Descredenciamentos</div>
+          <div class="chart-sub" id="chart-period">Últimos 6 meses</div>
+          <div class="chart-area">
+            <div class="chart-gridlines">
+              <div class="gridline"></div>
+              <div class="gridline"></div>
+              <div class="gridline"></div>
+              <div class="gridline"></div>
+            </div>
+            <div id="bars-container" style="display:flex;align-items:flex-end;gap:10px;width:100%;height:100%;position:relative;z-index:1;"></div>
+          </div>
+          <div class="chart-legend">
+            <div class="leg-item"><div class="leg-sq" style="background:var(--green)"></div>Credenciamentos</div>
+            <div class="leg-item"><div class="leg-sq" style="background:var(--orange)"></div>Descredenciamentos</div>
+          </div>
+        </div>
+        <div class="side-stack">
+          <div class="m-box">
+            <div class="m-box-label">Entradas no mês</div>
+            <div class="m-box-num c-green" id="side-cred">—</div>
+            <div class="m-box-note" id="side-cred-note">—</div>
+          </div>
+          <div class="m-box">
+            <div class="m-box-label">Saídas no mês</div>
+            <div class="m-box-num c-orange" id="side-descred">—</div>
+            <div class="m-box-note" id="side-descred-note">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── EQUIPE ────────────────────────────────────── -->
+  <section id="equipe">
+    <div class="wrap">
+      <div class="sec-tag">Resultados da equipe</div>
+      <h2 class="sec-h">Desempenho individual</h2>
+      <p class="sec-desc">Acompanhe as métricas de cada colaborador no mês: tempo médio de atendimento, tempo médio de espera e volume de credenciamentos e descredenciamentos realizados.</p>
+      <div class="equipe-grid" id="equipe-grid"><!-- injetado por JS --></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft-inner">
+        <div class="ft-brand">Portal<em>.</em>Rede</div>
+        <div class="ft-note">Uso restrito — acesso autorizado somente a colaboradores.</div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /dashboard -->
+
+<script>
+/* ════════════════════════════════════════════════════════
+   CONFIG DE DADOS — ATUALIZAR DIARIAMENTE
+   ════════════════════════════════════════════════════════
+   Substitua os valores abaixo com os dados da base do dia.
+   Salve o arquivo e faça o deploy no servidor interno.
+   ════════════════════════════════════════════════════════ */
+
+const DADOS = {
+
+  atualizacao: "19/06/2025",
+
+  totais: {
+    prestadores_ativos:      4127,
+    credenciamentos_mes:       34,
+    descredenciamentos_mes:    11
+  },
+
+  mes_ref: "Junho / 2025",
+
+  /* Distribuição por tipo de prestador */
+  rede_por_tipo: [
+    { label: "Clínica",      qtd: 1856, cor: "#2C7D55" },
+    { label: "Consultório",  qtd: 1389, cor: "#BC4F6F" },
+    { label: "Laboratório",  qtd:  445, cor: "#C05A28" },
+    { label: "Hospital",     qtd:  234, cor: "#2A7A8C" },
+    { label: "Volante",      qtd:  203, cor: "#7850A8" }
+  ],
+
+  /* Histórico para o gráfico — do mais antigo ao mais recente */
+  grafico: {
+    labels:            ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+    credenciamentos:   [45,    38,    52,    41,    60,    34  ],
+    descredenciamentos:[12,    18,     9,    22,    15,    11  ]
+  },
+
+  /* Resultados individuais da equipe no mês
+     tma / tme em segundos (ex: 4min 32s = 272) */
+  equipe: [
+    {
+      nome:              "Luan Vianna",
+      cargo:             "Suporte a Rede",
+      tma:               272,
+      tme:               78,
+      credenciamentos:   12,
+      descredenciamentos: 3
+    },
+    {
+      nome:              "Sophia Ferreira",
+      cargo:             "Suporte a Rede",
+      tma:               318,
+      tme:               95,
+      credenciamentos:    8,
+      descredenciamentos: 2
+    },
+    {
+      nome:              "Paula Fagundes",
+      cargo:             "Analista",
+      tma:               245,
+      tme:               62,
+      credenciamentos:   15,
+      descredenciamentos: 4
+    },
+    {
+      nome:              "Maria Isadora",
+      cargo:             "Analista",
+      tma:               289,
+      tme:               84,
+      credenciamentos:   10,
+      descredenciamentos: 2
+    }
+  ]
+};
+
+/* ════════════════════════════════════════════════════════
+   CREDENCIAIS — edite os usuários aqui.
+   Nota: em produção substitua por autenticação via API.
+   ════════════════════════════════════════════════════════ */
+const USUARIOS = [
+  { login: "luan.vianna",     senha: "luan@life",     nome: "Luan Vianna"    },
+  { login: "sophia.ferreira", senha: "sophia@life",   nome: "Sophia Ferreira"},
+  { login: "paula.fagundes",  senha: "fagundes@life", nome: "Paula Fagundes" },
+  { login: "maria.isadora",   senha: "isadora@life",  nome: "Maria Isadora"  },
+  { login: "paula.cruz",      senha: "admin@rede",    nome: "Paula Cruz"     }
+];
+
+/* ════════════════════════════════════════════════════════
+   AUTENTICAÇÃO
+   ════════════════════════════════════════════════════════ */
+function doLogin() {
+  const u = document.getElementById('inp-user').value.trim();
+  const p = document.getElementById('inp-pass').value;
+  const user = USUARIOS.find(x => x.login === u && x.senha === p);
+  if (user) {
+    sessionStorage.setItem('portal_session', JSON.stringify(user));
+    renderDashboard(user);
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('portal_session');
+  document.getElementById('dashboard').style.display    = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('inp-user').value = '';
+  document.getElementById('inp-pass').value = '';
+  document.getElementById('login-err').style.display    = 'none';
+}
+
+document.getElementById('btn-login').addEventListener('click', doLogin);
+document.getElementById('inp-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('inp-user').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('inp-pass').focus(); });
+document.getElementById('btn-exit').addEventListener('click', doLogout);
+
+/* ════════════════════════════════════════════════════════
+   RENDERIZAÇÃO GERAL
+   ════════════════════════════════════════════════════════ */
+function renderDashboard(user) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display    = 'block';
+
+  document.getElementById('nav-who').textContent = user.nome;
+  document.getElementById('upd-label').textContent = 'Última atualização: ' + DADOS.atualizacao;
+
+  const t = DADOS.totais;
+  document.getElementById('st-total').textContent   = t.prestadores_ativos.toLocaleString('pt-BR');
+  document.getElementById('st-cred').textContent    = t.credenciamentos_mes;
+  document.getElementById('st-descred').textContent = t.descredenciamentos_mes;
+  document.getElementById('st-mes-note').textContent = 'Entradas em ' + DADOS.mes_ref;
+
+  document.getElementById('side-cred').textContent       = t.credenciamentos_mes;
+  document.getElementById('side-descred').textContent    = t.descredenciamentos_mes;
+  document.getElementById('side-cred-note').textContent  = DADOS.mes_ref;
+  document.getElementById('side-descred-note').textContent = DADOS.mes_ref;
+
+  buildRedeTipo();
+  buildChart();
+  buildEquipe();
+}
+
+/* ════════════════════════════════════════════════════════
+   REDE — GRÁFICO POR TIPO
+   ════════════════════════════════════════════════════════ */
+function buildRedeTipo() {
+  const total = DADOS.totais.prestadores_ativos;
+  document.getElementById('rede-total-num').textContent =
+    total.toLocaleString('pt-BR');
+
+  const container = document.getElementById('tipo-bars');
+  container.innerHTML = '';
+
+  DADOS.rede_por_tipo.forEach(item => {
+    const pct = ((item.qtd / total) * 100).toFixed(1);
+    const row = document.createElement('div');
+    row.className = 'tipo-row';
+    row.innerHTML =
+      `<div class="tipo-label">${item.label}</div>` +
+      `<div class="tipo-track"><div class="tipo-fill" style="width:0%;background:${item.cor}" data-pct="${pct}"></div></div>` +
+      `<div class="tipo-count">${item.qtd.toLocaleString('pt-BR')}</div>` +
+      `<div class="tipo-pct">${pct}%</div>`;
+    container.appendChild(row);
+  });
+
+  /* anima as barras após render */
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.tipo-fill').forEach(el => {
+        el.style.width = el.dataset.pct + '%';
+      });
+    });
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   INDICADORES — GRÁFICO DE BARRAS
+   ════════════════════════════════════════════════════════ */
+function buildChart() {
+  const g  = DADOS.grafico;
+  const el = document.getElementById('bars-container');
+  el.innerHTML = '';
+
+  const maxV = Math.max(...g.credenciamentos, ...g.descredenciamentos);
+  const maxH = 140;
+
+  g.labels.forEach((mon, i) => {
+    const credH  = Math.max(4, Math.round((g.credenciamentos[i]    / maxV) * maxH));
+    const descH  = Math.max(4, Math.round((g.descredenciamentos[i] / maxV) * maxH));
+
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML =
+      `<div class="bars-wrap">` +
+        `<div class="bar b-cred"  style="height:${credH}px"  data-val="Cred: ${g.credenciamentos[i]}"></div>` +
+        `<div class="bar b-descr" style="height:${descH}px"  data-val="Descred: ${g.descredenciamentos[i]}"></div>` +
+      `</div>` +
+      `<div class="bar-mon">${mon}</div>`;
+    el.appendChild(col);
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   EQUIPE — CARDS DE RESULTADO
+   ════════════════════════════════════════════════════════ */
+function fmtTempo(segundos) {
+  if (!segundos) return '—';
+  const m = Math.floor(segundos / 60);
+  const s = segundos % 60;
+  return m > 0 ? `${m}min ${String(s).padStart(2,'0')}s` : `${s}s`;
+}
+
+/* Paleta de cores para os avatares — um por membro */
+const AVATAR_PALETAS = [
+  { bg: '#1F1525', cor: '#A06DD0' },
+  { bg: '#0D1E14', cor: '#3DA06A' },
+  { bg: '#1E0C15', cor: '#D05A80' },
+  { bg: '#141020', cor: '#6680D0' },
+  { bg: '#200F09', cor: '#D07040' }
+];
+
+function getInitials(nome) {
+  const parts = nome.trim().split(' ');
+  return parts.length >= 2
+    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+    : parts[0].slice(0, 2).toUpperCase();
+}
+
+function buildEquipe() {
+  const grid = document.getElementById('equipe-grid');
+  grid.innerHTML = '';
+
+  DADOS.equipe.forEach((m, i) => {
+    const pal   = AVATAR_PALETAS[i % AVATAR_PALETAS.length];
+    const total = m.credenciamentos + m.descredenciamentos;
+
+    const card = document.createElement('div');
+    card.className = 'membro-card';
+    card.innerHTML =
+      `<div class="membro-header">` +
+        `<div class="membro-avatar" style="background:${pal.bg};color:${pal.cor}">${getInitials(m.nome)}</div>` +
+        `<div>` +
+          `<div class="membro-name">${m.nome}</div>` +
+          `<div class="membro-role">${m.cargo}</div>` +
+        `</div>` +
+      `</div>` +
+
+      `<div class="membro-kpis">` +
+        `<div class="kpi-block">` +
+          `<div class="kpi-block-label">TMA</div>` +
+          `<div class="kpi-block-val">${fmtTempo(m.tma)}</div>` +
+        `</div>` +
+        `<div class="kpi-block">` +
+          `<div class="kpi-block-label">TME</div>` +
+          `<div class="kpi-block-val">${fmtTempo(m.tme)}</div>` +
+        `</div>` +
+      `</div>` +
+
+      `<div class="membro-counts">` +
+        `<div class="cnt-box">` +
+          `<div class="cnt-box-label">Cred.</div>` +
+          `<div class="cnt-box-val c-green">${m.credenciamentos}</div>` +
+        `</div>` +
+        `<div class="cnt-box">` +
+          `<div class="cnt-box-label">Descred.</div>` +
+          `<div class="cnt-box-val c-orange">${m.descredenciamentos}</div>` +
+        `</div>` +
+        `<div class="cnt-box">` +
+          `<div class="cnt-box-label">Total mês</div>` +
+          `<div class="cnt-box-val c-text">${total}</div>` +
+        `</div>` +
+      `</div>`;
+
+    grid.appendChild(card);
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   INIT — verifica sessão existente
+   ════════════════════════════════════════════════════════ */
+(function init() {
+  const stored = sessionStorage.getItem('portal_session');
+  if (stored) {
+    try { renderDashboard(JSON.parse(stored)); }
+    catch(e) { sessionStorage.removeItem('portal_session'); }
+  }
+})();
+</script>
+</body>
+</html>
