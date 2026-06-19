@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    /* ─── TOKENS ─────────────────────────────────────── */
     :root {
       --bg:          #09090A;
       --surface:     #111113;
@@ -28,33 +27,15 @@
       --nav-h:       62px;
       --radius:      10px;
     }
-
-    /* ─── RESET ──────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-    /* ─── LOGIN ──────────────────────────────────────── */
-    #login-screen {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-    }
+    /* LOGIN */
+    #login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 200; }
     .login-wrap { width: 100%; max-width: 388px; padding: 0 20px; }
     .login-mark { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); margin-bottom: 6px; }
     .login-mark em { font-style: normal; color: var(--rose); }
@@ -64,45 +45,86 @@
     .field label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); margin-bottom: 8px; }
     .field input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 11px 13px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.15s; }
     .field input:focus { border-color: var(--rose); }
-    .btn-primary { width: 100%; background: var(--rose); color: #fff; border: none; border-radius: 7px; padding: 12px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; letter-spacing: 0.02em; transition: opacity 0.15s; }
+    .field-pass { position: relative; }
+    .field-pass input { padding-right: 42px; }
+    .toggle-pass { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-2); padding: 0; display: flex; align-items: center; transition: color 0.15s; }
+    .toggle-pass:hover { color: var(--text); }
+    .btn-primary { width: 100%; background: var(--rose); color: #fff; border: none; border-radius: 7px; padding: 12px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; transition: opacity 0.15s; }
     .btn-primary:hover { opacity: 0.86; }
     #login-err { font-size: 12px; color: var(--orange); margin-top: 12px; display: none; }
 
-    /* ─── DASHBOARD ──────────────────────────────────── */
+    /* DASHBOARD */
     #dashboard { display: none; }
 
-    /* ─── NAV ────────────────────────────────────────── */
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      background: rgba(9,9,10,0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center;
-      padding: 0 40px; gap: 0; z-index: 100;
-    }
-    .nav-brand { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); flex-shrink: 0; margin-right: 48px; }
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(9,9,10,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 40px; z-index: 100; }
+    .nav-brand { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text); flex-shrink: 0; margin-right: 32px; }
     .nav-brand em { font-style: normal; color: var(--rose); }
-    .nav-links { display: flex; list-style: none; gap: 28px; flex: 1; }
-    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links { display: flex; list-style: none; gap: 6px; flex: 1; flex-wrap: nowrap; }
+    .nav-links a { font-size: 12px; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color 0.15s, background 0.15s; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
     .nav-end { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
     .nav-who { font-size: 12px; color: var(--text-2); }
     .btn-exit { font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-2); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 13px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
     .btn-exit:hover { border-color: var(--rose); color: var(--rose); }
 
-    /* ─── LAYOUT ─────────────────────────────────────── */
+    /* LAYOUT */
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
     section { padding: 90px 0; }
     .divider { height: 1px; background: var(--border); }
 
-    /* ─── HERO ───────────────────────────────────────── */
+    /* HERO */
     #inicio { padding-top: calc(var(--nav-h) + 80px); padding-bottom: 90px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--rose); background: var(--rose-dim); border: 1px solid rgba(188,79,111,0.2); padding: 4px 12px; border-radius: 4px; margin-bottom: 28px; }
     .eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
     .hero-h { font-family: 'DM Serif Display', serif; font-size: clamp(34px, 4.5vw, 52px); font-weight: 400; color: var(--text); line-height: 1.14; max-width: 580px; margin-bottom: 18px; }
-    .hero-sub { font-size: 15px; color: var(--text-2); max-width: 500px; line-height: 1.72; margin-bottom: 52px; }
+    .hero-sub { font-size: 15px; color: var(--text-2); max-width: 500px; line-height: 1.72; margin-bottom: 40px; }
+    .upd-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; margin-bottom: 20px; }
+    .upd-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+    /* MÊS SELETOR */
+    .mes-selector-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .mes-selector-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+    .mes-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mes-pill {
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text-2);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .mes-pill:hover { border-color: var(--text-2); color: var(--text); }
+    .mes-pill.is-active {
+      background: var(--rose-dim);
+      border-color: rgba(188,79,111,0.5);
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* STATS */
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; }
     .stat-box-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; color: var(--text-2); margin-bottom: 14px; }
@@ -111,64 +133,34 @@
     .stat-box-num.c-green  { color: var(--green);  }
     .stat-box-num.c-orange { color: var(--orange); }
     .stat-box-note { font-size: 12px; color: var(--text-2); }
-    .upd-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; margin-bottom: 44px; }
-    .upd-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-    /* ─── SECTION HEADER ─────────────────────────────── */
+    /* SECTION HEADER */
     .sec-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-2); margin-bottom: 10px; }
     .sec-h { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 3vw, 36px); font-weight: 400; color: var(--text); line-height: 1.2; margin-bottom: 12px; }
     .sec-desc { font-size: 14px; color: var(--text-2); line-height: 1.72; max-width: 520px; }
 
-    /* ─── REDE — VISÃO GERAL POR TIPO ────────────────── */
-    .rede-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 24px;
-      margin-top: 44px;
-      align-items: start;
-    }
-    .rede-total-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    /* MÊS REF BADGE (seções) */
+    .mes-ref-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 14px; margin-top: 16px; margin-bottom: 0; }
+    .mes-ref-badge strong { color: var(--text); font-weight: 600; }
+    .mes-ref-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); flex-shrink: 0; }
+
+    /* REDE */
+    .rede-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; margin-top: 44px; align-items: start; }
+    .rede-total-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; }
     .rede-total-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); }
     .rede-total-num { font-family: 'JetBrains Mono', monospace; font-size: 64px; font-weight: 600; line-height: 1; color: var(--rose); }
     .rede-total-sub { font-size: 12px; color: var(--text-2); margin-top: 4px; }
-
-    .rede-bars-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-    }
+    .rede-bars-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; }
     .rede-bars-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 28px; }
-    .tipo-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
+    .tipo-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .tipo-row:last-child { margin-bottom: 0; }
     .tipo-label { font-size: 12px; color: var(--text-2); width: 112px; flex-shrink: 0; }
-    .tipo-track {
-      flex: 1;
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 4px;
-      overflow: hidden;
-    }
+    .tipo-track { flex: 1; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
     .tipo-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
     .tipo-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); width: 52px; text-align: right; flex-shrink: 0; }
     .tipo-pct { font-size: 11px; color: var(--text-2); width: 38px; text-align: right; flex-shrink: 0; }
 
-    /* ─── INDICADORES ────────────────────────────────── */
+    /* INDICADORES */
     .indic-layout { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 44px; }
     .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 28px; }
     .chart-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
@@ -194,50 +186,17 @@
     .m-box-num.c-orange { color: var(--orange); }
     .m-box-note { font-size: 11px; color: var(--text-2); }
 
-    /* ─── EQUIPE ─────────────────────────────────────── */
-    .equipe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
-      margin-top: 44px;
-    }
-    .membro-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .membro-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .membro-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      flex-shrink: 0;
-      letter-spacing: 0.02em;
-    }
+    /* EQUIPE */
+    .equipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 20px; }
+    .membro-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; display: flex; flex-direction: column; gap: 0; }
+    .membro-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .membro-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
     .membro-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
     .membro-role { font-size: 10px; color: var(--text-2); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
-
     .membro-kpis { display: flex; gap: 8px; margin-bottom: 16px; }
     .kpi-block { flex: 1; background: var(--surface-2); border-radius: 7px; padding: 10px 10px 8px; }
     .kpi-block-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); margin-bottom: 5px; }
     .kpi-block-val { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1; }
-
     .membro-counts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .cnt-box { background: var(--surface-2); border-radius: 7px; padding: 10px 8px 8px; text-align: center; }
     .cnt-box-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); margin-bottom: 6px; line-height: 1.2; }
@@ -246,42 +205,29 @@
     .cnt-box-val.c-orange { color: var(--orange); }
     .cnt-box-val.c-text   { color: var(--text);   }
 
-    /* ─── CREDENCIAMENTO ─────────────────────────────── */
-    .cred-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
-    .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; }
-    .cred-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 20px; }
-    .icon-rose   { background: var(--rose-dim);   }
-    .icon-green  { background: var(--green-dim);  }
-    .icon-orange { background: var(--orange-dim); }
-    .cred-title  { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-    .cred-text   { font-size: 13px; color: var(--text-2); line-height: 1.68; }
-
-    /* ─── FOOTER ─────────────────────────────────────── */
+    /* FOOTER */
     footer { border-top: 1px solid var(--border); padding: 36px 0; }
     .ft-inner { display: flex; align-items: center; justify-content: space-between; }
     .ft-brand { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--text-2); }
     .ft-brand em { font-style: normal; color: var(--rose); }
     .ft-note { font-size: 11px; color: var(--text-2); }
 
-    /* ─── RESPONSIVE ─────────────────────────────────── */
+    /* RESPONSIVE */
     @media (max-width: 960px) {
       .rede-layout   { grid-template-columns: 1fr; }
       .indic-layout  { grid-template-columns: 1fr; }
       .stats-row     { grid-template-columns: 1fr 1fr; }
-      .cred-cards    { grid-template-columns: 1fr 1fr; }
-      .nav-links     { display: none; }
     }
     @media (max-width: 600px) {
-      .wrap    { padding: 0 20px; }
-      .nav     { padding: 0 20px; }
+      .wrap  { padding: 0 20px; }
+      .nav   { padding: 0 20px; }
       .stats-row { grid-template-columns: 1fr; }
-      .cred-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- ══════ LOGIN ══════════════════════════════════════ -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-wrap">
     <div class="login-mark">Portal<em>.</em>Rede</div>
@@ -293,7 +239,13 @@
       </div>
       <div class="field">
         <label>Senha</label>
-        <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
+        <div class="field-pass">
+          <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="toggle-pass" tabindex="-1" onclick="togglePass()">
+            <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
       </div>
       <button class="btn-primary" id="btn-login">Entrar no Portal</button>
       <div id="login-err">Usuário ou senha incorretos. Verifique e tente novamente.</div>
@@ -301,9 +253,8 @@
   </div>
 </div>
 
-<!-- ══════ DASHBOARD ══════════════════════════════════ -->
+<!-- DASHBOARD -->
 <div id="dashboard">
-
   <nav class="nav">
     <div class="nav-brand">Portal<em>.</em>Rede</div>
     <ul class="nav-links">
@@ -311,7 +262,6 @@
       <li><a href="#rede">Rede Credenciada</a></li>
       <li><a href="#indicadores">Indicadores</a></li>
       <li><a href="#equipe">Equipe</a></li>
-
     </ul>
     <div class="nav-end">
       <span class="nav-who" id="nav-who"></span>
@@ -319,19 +269,20 @@
     </div>
   </nav>
 
-  <!-- ── INÍCIO ───────────────────────────────────── -->
+  <!-- INÍCIO -->
   <section id="inicio">
     <div class="wrap">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Portal interno — Gestão da rede
-      </div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Portal interno — Gestão da rede</div>
       <h1 class="hero-h">Rede Credenciada</h1>
       <p class="hero-sub">Acompanhe o volume de prestadores ativos, os movimentos do mês e o desempenho individual da equipe. A base é importada diariamente para refletir o estado real da rede.</p>
-      <div class="upd-badge">
-        <div class="upd-dot"></div>
-        <span id="upd-label">Carregando dados…</span>
+      <div class="upd-badge"><div class="upd-dot"></div><span id="upd-label">Carregando dados…</span></div>
+
+      <!-- SELETOR DE MÊS -->
+      <div class="mes-selector-wrap">
+        <span class="mes-selector-label">Mês de referência</span>
+        <div class="mes-pills" id="mes-pills"></div>
       </div>
+
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-box-label">Prestadores ativos</div>
@@ -354,7 +305,7 @@
 
   <div class="divider"></div>
 
-  <!-- ── REDE CREDENCIADA ──────────────────────────── -->
+  <!-- REDE -->
   <section id="rede">
     <div class="wrap">
       <div class="sec-tag">Rede credenciada</div>
@@ -364,11 +315,11 @@
         <div class="rede-total-card">
           <div class="rede-total-label">Total credenciado</div>
           <div class="rede-total-num" id="rede-total-num">—</div>
-          <div class="rede-total-sub" id="rede-total-sub">prestadores com contrato ativo</div>
+          <div class="rede-total-sub">prestadores com contrato ativo</div>
         </div>
         <div class="rede-bars-card">
           <div class="rede-bars-title">Prestadores por tipo de atendimento</div>
-          <div id="tipo-bars"><!-- injetado por JS --></div>
+          <div id="tipo-bars"></div>
         </div>
       </div>
     </div>
@@ -376,22 +327,24 @@
 
   <div class="divider"></div>
 
-  <!-- ── INDICADORES ───────────────────────────────── -->
+  <!-- INDICADORES -->
   <section id="indicadores">
     <div class="wrap">
       <div class="sec-tag">Indicadores do período</div>
       <h2 class="sec-h">Movimentos da rede</h2>
       <p class="sec-desc">Volume de credenciamentos e descredenciamentos mês a mês. Os totais são recalculados a cada importação de base.</p>
+      <div class="mes-ref-badge" style="margin-bottom:0">
+        <span class="mes-ref-dot"></span>
+        <span>Referência: <strong id="indic-mes-label">—</strong></span>
+      </div>
       <div class="indic-layout">
         <div class="chart-card">
           <div class="chart-title">Credenciamentos × Descredenciamentos</div>
-          <div class="chart-sub" id="chart-period">Últimos 6 meses</div>
+          <div class="chart-sub">Últimos 6 meses</div>
           <div class="chart-area">
             <div class="chart-gridlines">
-              <div class="gridline"></div>
-              <div class="gridline"></div>
-              <div class="gridline"></div>
-              <div class="gridline"></div>
+              <div class="gridline"></div><div class="gridline"></div>
+              <div class="gridline"></div><div class="gridline"></div>
             </div>
             <div id="bars-container" style="display:flex;align-items:flex-end;gap:10px;width:100%;height:100%;position:relative;z-index:1;"></div>
           </div>
@@ -418,13 +371,17 @@
 
   <div class="divider"></div>
 
-  <!-- ── EQUIPE ────────────────────────────────────── -->
+  <!-- EQUIPE -->
   <section id="equipe">
     <div class="wrap">
       <div class="sec-tag">Resultados da equipe</div>
       <h2 class="sec-h">Desempenho individual</h2>
-      <p class="sec-desc">Acompanhe as métricas de cada colaborador no mês: tempo médio de atendimento, tempo médio de espera e volume de credenciamentos e descredenciamentos realizados.</p>
-      <div class="equipe-grid" id="equipe-grid"><!-- injetado por JS --></div>
+      <p class="sec-desc">Acompanhe as métricas de cada colaborador: tempo médio de atendimento, tempo médio de espera e volume de credenciamentos e descredenciamentos.</p>
+      <div class="mes-ref-badge">
+        <span class="mes-ref-dot"></span>
+        <span>Referência: <strong id="equipe-mes-label">—</strong></span>
+      </div>
+      <div class="equipe-grid" id="equipe-grid"></div>
     </div>
   </section>
 
@@ -436,30 +393,22 @@
       </div>
     </div>
   </footer>
-
-</div><!-- /dashboard -->
+</div>
 
 <script>
 /* ════════════════════════════════════════════════════════
    CONFIG DE DADOS — ATUALIZAR DIARIAMENTE
    ════════════════════════════════════════════════════════
-   Substitua os valores abaixo com os dados da base do dia.
-   Salve o arquivo e faça o deploy no servidor interno.
+   Cada entrada em DADOS.meses representa um mês.
+   Para adicionar um novo mês, copie o bloco e atualize.
+   O campo mes_ativo define qual mês abre por padrão.
    ════════════════════════════════════════════════════════ */
-
 const DADOS = {
 
   atualizacao: "19/06/2025",
+  mes_ativo:   "jun",   // ← ID do mês exibido por padrão
 
-  totais: {
-    prestadores_ativos:      4127,
-    credenciamentos_mes:       34,
-    descredenciamentos_mes:    11
-  },
-
-  mes_ref: "Junho / 2025",
-
-  /* Distribuição por tipo de prestador */
+  /* Por tipo de prestador (não muda por mês) */
   rede_por_tipo: [
     { label: "Clínica",      qtd: 1856, cor: "#2C7D55" },
     { label: "Consultório",  qtd: 1389, cor: "#BC4F6F" },
@@ -468,54 +417,83 @@ const DADOS = {
     { label: "Volante",      qtd:  203, cor: "#7850A8" }
   ],
 
-  /* Histórico para o gráfico — do mais antigo ao mais recente */
+  /* Histórico para o gráfico (fixo, mostra os 6 últimos meses) */
   grafico: {
     labels:            ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
     credenciamentos:   [45,    38,    52,    41,    60,    34  ],
     descredenciamentos:[12,    18,     9,    22,    15,    11  ]
   },
 
-  /* Resultados individuais da equipe no mês
-     tma / tme em segundos (ex: 4min 32s = 272) */
-  equipe: [
+  /* ── DADOS POR MÊS ───────────────────────────────────
+     Para cada mês: id, label, totais e resultados da equipe.
+     Adicione novos meses conforme necessário.
+  ──────────────────────────────────────────────────── */
+  meses: [
     {
-      nome:              "Luan Vianna",
-      cargo:             "Suporte a Rede",
-      tma:               272,
-      tme:               78,
-      credenciamentos:   12,
-      descredenciamentos: 3
+      id: "jan", label: "Janeiro / 2025",
+      totais: { prestadores_ativos: 4050, credenciamentos_mes: 45, descredenciamentos_mes: 12 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 290, tme: 85,  credenciamentos: 10, descredenciamentos: 2 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 330, tme: 100, credenciamentos:  8, descredenciamentos: 3 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 260, tme: 70,  credenciamentos: 14, descredenciamentos: 4 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 300, tme: 90,  credenciamentos:  9, descredenciamentos: 3 }
+      ]
     },
     {
-      nome:              "Sophia Ferreira",
-      cargo:             "Suporte a Rede",
-      tma:               318,
-      tme:               95,
-      credenciamentos:    8,
-      descredenciamentos: 2
+      id: "fev", label: "Fevereiro / 2025",
+      totais: { prestadores_ativos: 4070, credenciamentos_mes: 38, descredenciamentos_mes: 18 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 280, tme: 80,  credenciamentos:  9, descredenciamentos: 4 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 320, tme: 92,  credenciamentos:  7, descredenciamentos: 5 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 250, tme: 65,  credenciamentos: 12, descredenciamentos: 5 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 295, tme: 87,  credenciamentos:  8, descredenciamentos: 4 }
+      ]
     },
     {
-      nome:              "Paula Fagundes",
-      cargo:             "Analista",
-      tma:               245,
-      tme:               62,
-      credenciamentos:   15,
-      descredenciamentos: 4
+      id: "mar", label: "Março / 2025",
+      totais: { prestadores_ativos: 4113, credenciamentos_mes: 52, descredenciamentos_mes: 9 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 275, tme: 76,  credenciamentos: 13, descredenciamentos: 2 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 310, tme: 90,  credenciamentos: 10, descredenciamentos: 2 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 240, tme: 60,  credenciamentos: 18, descredenciamentos: 3 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 285, tme: 82,  credenciamentos: 11, descredenciamentos: 2 }
+      ]
     },
     {
-      nome:              "Maria Isadora",
-      cargo:             "Analista",
-      tma:               289,
-      tme:               84,
-      credenciamentos:   10,
-      descredenciamentos: 2
+      id: "abr", label: "Abril / 2025",
+      totais: { prestadores_ativos: 4132, credenciamentos_mes: 41, descredenciamentos_mes: 22 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 295, tme: 82,  credenciamentos: 10, descredenciamentos: 5 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 325, tme: 98,  credenciamentos:  7, descredenciamentos: 6 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 255, tme: 68,  credenciamentos: 13, descredenciamentos: 7 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 292, tme: 85,  credenciamentos:  9, descredenciamentos: 4 }
+      ]
+    },
+    {
+      id: "mai", label: "Maio / 2025",
+      totais: { prestadores_ativos: 4177, credenciamentos_mes: 60, descredenciamentos_mes: 15 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 268, tme: 75,  credenciamentos: 15, descredenciamentos: 3 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 305, tme: 88,  credenciamentos: 12, descredenciamentos: 4 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 235, tme: 58,  credenciamentos: 20, descredenciamentos: 5 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 278, tme: 80,  credenciamentos: 13, descredenciamentos: 3 }
+      ]
+    },
+    {
+      id: "jun", label: "Junho / 2025",
+      totais: { prestadores_ativos: 4127, credenciamentos_mes: 34, descredenciamentos_mes: 11 },
+      equipe: [
+        { nome: "Luan Vianna",    cargo: "Suporte a Rede", tma: 272, tme: 78,  credenciamentos: 12, descredenciamentos: 3 },
+        { nome: "Sophia Ferreira",cargo: "Suporte a Rede", tma: 318, tme: 95,  credenciamentos:  8, descredenciamentos: 2 },
+        { nome: "Paula Fagundes", cargo: "Analista",       tma: 245, tme: 62,  credenciamentos: 15, descredenciamentos: 4 },
+        { nome: "Maria Isadora",  cargo: "Analista",       tma: 289, tme: 84,  credenciamentos: 10, descredenciamentos: 2 }
+      ]
     }
   ]
 };
 
 /* ════════════════════════════════════════════════════════
-   CREDENCIAIS — edite os usuários aqui.
-   Nota: em produção substitua por autenticação via API.
+   CREDENCIAIS
    ════════════════════════════════════════════════════════ */
 const USUARIOS = [
   { login: "luan.vianna",     senha: "luan@life",     nome: "Luan Vianna"    },
@@ -526,11 +504,28 @@ const USUARIOS = [
 ];
 
 /* ════════════════════════════════════════════════════════
+   ESTADO GLOBAL
+   ════════════════════════════════════════════════════════ */
+let mesAtivo = DADOS.mes_ativo;
+
+function getMes(id) {
+  return DADOS.meses.find(m => m.id === id) || DADOS.meses[DADOS.meses.length - 1];
+}
+
+/* ════════════════════════════════════════════════════════
    AUTENTICAÇÃO
    ════════════════════════════════════════════════════════ */
+function togglePass() {
+  const inp  = document.getElementById('inp-pass');
+  const show = inp.type === 'password';
+  inp.type   = show ? 'text' : 'password';
+  document.getElementById('icon-eye').style.display     = show ? 'none' : '';
+  document.getElementById('icon-eye-off').style.display = show ? ''     : 'none';
+}
+
 function doLogin() {
-  const u = document.getElementById('inp-user').value.trim();
-  const p = document.getElementById('inp-pass').value;
+  const u    = document.getElementById('inp-user').value.trim();
+  const p    = document.getElementById('inp-pass').value;
   const user = USUARIOS.find(x => x.login === u && x.senha === p);
   if (user) {
     sessionStorage.setItem('portal_session', JSON.stringify(user));
@@ -555,44 +550,81 @@ document.getElementById('inp-user').addEventListener('keydown', e => { if (e.key
 document.getElementById('btn-exit').addEventListener('click', doLogout);
 
 /* ════════════════════════════════════════════════════════
-   RENDERIZAÇÃO GERAL
+   TROCA DE MÊS
+   ════════════════════════════════════════════════════════ */
+function switchMes(id) {
+  mesAtivo = id;
+
+  /* atualiza pills */
+  document.querySelectorAll('.mes-pill').forEach(p => {
+    p.classList.toggle('is-active', p.dataset.id === id);
+  });
+
+  const mes = getMes(id);
+
+  /* stats */
+  const t = mes.totais;
+  document.getElementById('st-total').textContent    = t.prestadores_ativos.toLocaleString('pt-BR');
+  document.getElementById('st-cred').textContent     = t.credenciamentos_mes;
+  document.getElementById('st-descred').textContent  = t.descredenciamentos_mes;
+  document.getElementById('st-mes-note').textContent = 'Entradas em ' + mes.label;
+
+  /* indicadores laterais */
+  document.getElementById('side-cred').textContent        = t.credenciamentos_mes;
+  document.getElementById('side-descred').textContent     = t.descredenciamentos_mes;
+  document.getElementById('side-cred-note').textContent   = mes.label;
+  document.getElementById('side-descred-note').textContent = mes.label;
+
+  /* badges de referência */
+  document.getElementById('indic-mes-label').textContent  = mes.label;
+  document.getElementById('equipe-mes-label').textContent = mes.label;
+
+  /* re-renderiza equipe */
+  buildEquipe(mes.equipe);
+}
+
+/* ════════════════════════════════════════════════════════
+   RENDERIZAÇÃO INICIAL
    ════════════════════════════════════════════════════════ */
 function renderDashboard(user) {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('dashboard').style.display    = 'block';
 
-  document.getElementById('nav-who').textContent = user.nome;
-  document.getElementById('upd-label').textContent = 'Última atualização: ' + DADOS.atualizacao;
+  document.getElementById('nav-who').textContent    = user.nome;
+  document.getElementById('upd-label').textContent  = 'Última atualização: ' + DADOS.atualizacao;
 
-  const t = DADOS.totais;
-  document.getElementById('st-total').textContent   = t.prestadores_ativos.toLocaleString('pt-BR');
-  document.getElementById('st-cred').textContent    = t.credenciamentos_mes;
-  document.getElementById('st-descred').textContent = t.descredenciamentos_mes;
-  document.getElementById('st-mes-note').textContent = 'Entradas em ' + DADOS.mes_ref;
-
-  document.getElementById('side-cred').textContent       = t.credenciamentos_mes;
-  document.getElementById('side-descred').textContent    = t.descredenciamentos_mes;
-  document.getElementById('side-cred-note').textContent  = DADOS.mes_ref;
-  document.getElementById('side-descred-note').textContent = DADOS.mes_ref;
-
+  buildMesPills();
   buildRedeTipo();
   buildChart();
-  buildEquipe();
+  setupNavScroll();
+
+  switchMes(mesAtivo);
 }
 
-/* ════════════════════════════════════════════════════════
-   REDE — GRÁFICO POR TIPO
-   ════════════════════════════════════════════════════════ */
+/* ── Pills de mês ── */
+function buildMesPills() {
+  const container = document.getElementById('mes-pills');
+  container.innerHTML = '';
+  DADOS.meses.forEach(mes => {
+    const btn = document.createElement('button');
+    btn.className   = 'mes-pill' + (mes.id === mesAtivo ? ' is-active' : '');
+    btn.dataset.id  = mes.id;
+    btn.textContent = mes.label.split(' / ')[0]; /* só o nome do mês */
+    btn.addEventListener('click', () => switchMes(mes.id));
+    container.appendChild(btn);
+  });
+}
+
+/* ── Rede por tipo ── */
 function buildRedeTipo() {
-  const total = DADOS.totais.prestadores_ativos;
-  document.getElementById('rede-total-num').textContent =
-    total.toLocaleString('pt-BR');
+  const total = DADOS.totais ? DADOS.totais.prestadores_ativos : DADOS.rede_por_tipo.reduce((a, i) => a + i.qtd, 0);
+  const soma  = DADOS.rede_por_tipo.reduce((a, i) => a + i.qtd, 0);
+  document.getElementById('rede-total-num').textContent = soma.toLocaleString('pt-BR');
 
   const container = document.getElementById('tipo-bars');
   container.innerHTML = '';
-
   DADOS.rede_por_tipo.forEach(item => {
-    const pct = ((item.qtd / total) * 100).toFixed(1);
+    const pct = ((item.qtd / soma) * 100).toFixed(1);
     const row = document.createElement('div');
     row.className = 'tipo-row';
     row.innerHTML =
@@ -602,128 +634,91 @@ function buildRedeTipo() {
       `<div class="tipo-pct">${pct}%</div>`;
     container.appendChild(row);
   });
-
-  /* anima as barras após render */
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      document.querySelectorAll('.tipo-fill').forEach(el => {
-        el.style.width = el.dataset.pct + '%';
-      });
-    });
-  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll('.tipo-fill').forEach(el => { el.style.width = el.dataset.pct + '%'; });
+  }));
 }
 
-/* ════════════════════════════════════════════════════════
-   INDICADORES — GRÁFICO DE BARRAS
-   ════════════════════════════════════════════════════════ */
+/* ── Gráfico ── */
 function buildChart() {
   const g  = DADOS.grafico;
   const el = document.getElementById('bars-container');
   el.innerHTML = '';
-
   const maxV = Math.max(...g.credenciamentos, ...g.descredenciamentos);
   const maxH = 140;
-
   g.labels.forEach((mon, i) => {
     const credH  = Math.max(4, Math.round((g.credenciamentos[i]    / maxV) * maxH));
     const descH  = Math.max(4, Math.round((g.descredenciamentos[i] / maxV) * maxH));
-
     const col = document.createElement('div');
     col.className = 'bar-col';
     col.innerHTML =
       `<div class="bars-wrap">` +
         `<div class="bar b-cred"  style="height:${credH}px"  data-val="Cred: ${g.credenciamentos[i]}"></div>` +
         `<div class="bar b-descr" style="height:${descH}px"  data-val="Descred: ${g.descredenciamentos[i]}"></div>` +
-      `</div>` +
-      `<div class="bar-mon">${mon}</div>`;
+      `</div><div class="bar-mon">${mon}</div>`;
     el.appendChild(col);
   });
 }
 
-/* ════════════════════════════════════════════════════════
-   EQUIPE — CARDS DE RESULTADO
-   ════════════════════════════════════════════════════════ */
-function fmtTempo(segundos) {
-  if (!segundos) return '—';
-  const m = Math.floor(segundos / 60);
-  const s = segundos % 60;
-  return m > 0 ? `${m}min ${String(s).padStart(2,'0')}s` : `${s}s`;
-}
-
-/* Paleta de cores para os avatares — um por membro */
+/* ── Equipe ── */
 const AVATAR_PALETAS = [
   { bg: '#1F1525', cor: '#A06DD0' },
   { bg: '#0D1E14', cor: '#3DA06A' },
   { bg: '#1E0C15', cor: '#D05A80' },
-  { bg: '#141020', cor: '#6680D0' },
-  { bg: '#200F09', cor: '#D07040' }
+  { bg: '#141020', cor: '#6680D0' }
 ];
-
 function getInitials(nome) {
-  const parts = nome.trim().split(' ');
-  return parts.length >= 2
-    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-    : parts[0].slice(0, 2).toUpperCase();
+  const p = nome.trim().split(' ');
+  return p.length >= 2 ? (p[0][0] + p[p.length - 1][0]).toUpperCase() : p[0].slice(0, 2).toUpperCase();
 }
-
-function buildEquipe() {
+function fmtTempo(s) {
+  if (!s) return '—';
+  const m = Math.floor(s / 60), r = s % 60;
+  return m > 0 ? `${m}min ${String(r).padStart(2,'0')}s` : `${s}s`;
+}
+function buildEquipe(membros) {
   const grid = document.getElementById('equipe-grid');
   grid.innerHTML = '';
-
-  DADOS.equipe.forEach((m, i) => {
+  membros.forEach((m, i) => {
     const pal   = AVATAR_PALETAS[i % AVATAR_PALETAS.length];
     const total = m.credenciamentos + m.descredenciamentos;
-
-    const card = document.createElement('div');
+    const card  = document.createElement('div');
     card.className = 'membro-card';
     card.innerHTML =
       `<div class="membro-header">` +
         `<div class="membro-avatar" style="background:${pal.bg};color:${pal.cor}">${getInitials(m.nome)}</div>` +
-        `<div>` +
-          `<div class="membro-name">${m.nome}</div>` +
-          `<div class="membro-role">${m.cargo}</div>` +
-        `</div>` +
+        `<div><div class="membro-name">${m.nome}</div><div class="membro-role">${m.cargo}</div></div>` +
       `</div>` +
-
       `<div class="membro-kpis">` +
-        `<div class="kpi-block">` +
-          `<div class="kpi-block-label">TMA</div>` +
-          `<div class="kpi-block-val">${fmtTempo(m.tma)}</div>` +
-        `</div>` +
-        `<div class="kpi-block">` +
-          `<div class="kpi-block-label">TME</div>` +
-          `<div class="kpi-block-val">${fmtTempo(m.tme)}</div>` +
-        `</div>` +
+        `<div class="kpi-block"><div class="kpi-block-label">TMA</div><div class="kpi-block-val">${fmtTempo(m.tma)}</div></div>` +
+        `<div class="kpi-block"><div class="kpi-block-label">TME</div><div class="kpi-block-val">${fmtTempo(m.tme)}</div></div>` +
       `</div>` +
-
       `<div class="membro-counts">` +
-        `<div class="cnt-box">` +
-          `<div class="cnt-box-label">Cred.</div>` +
-          `<div class="cnt-box-val c-green">${m.credenciamentos}</div>` +
-        `</div>` +
-        `<div class="cnt-box">` +
-          `<div class="cnt-box-label">Descred.</div>` +
-          `<div class="cnt-box-val c-orange">${m.descredenciamentos}</div>` +
-        `</div>` +
-        `<div class="cnt-box">` +
-          `<div class="cnt-box-label">Total mês</div>` +
-          `<div class="cnt-box-val c-text">${total}</div>` +
-        `</div>` +
+        `<div class="cnt-box"><div class="cnt-box-label">Cred.</div><div class="cnt-box-val c-green">${m.credenciamentos}</div></div>` +
+        `<div class="cnt-box"><div class="cnt-box-label">Descred.</div><div class="cnt-box-val c-orange">${m.descredenciamentos}</div></div>` +
+        `<div class="cnt-box"><div class="cnt-box-label">Total mês</div><div class="cnt-box-val c-text">${total}</div></div>` +
       `</div>`;
-
     grid.appendChild(card);
   });
 }
 
-/* ════════════════════════════════════════════════════════
-   INIT — verifica sessão existente
-   ════════════════════════════════════════════════════════ */
+/* ── Scroll do menu ── */
+function setupNavScroll() {
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').replace('#', ''));
+      if (!target) return;
+      const navH = document.querySelector('.nav').offsetHeight;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
+    });
+  });
+}
+
+/* ── Init ── */
 (function init() {
   const stored = sessionStorage.getItem('portal_session');
-  if (stored) {
-    try { renderDashboard(JSON.parse(stored)); }
-    catch(e) { sessionStorage.removeItem('portal_session'); }
-  }
+  if (stored) { try { renderDashboard(JSON.parse(stored)); } catch(e) { sessionStorage.removeItem('portal_session'); } }
 })();
 </script>
 </body>
